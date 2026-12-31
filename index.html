@@ -45,6 +45,9 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    /* 键盘操作可见焦点（无障碍：不影响鼠标/触摸点击） */
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
+    .lightbox button:focus-visible { outline-color: #fff; }
     html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
     body { padding-bottom: calc(80px + var(--safe-bottom)); }
     .sticky-top { position: sticky; top: 0; z-index: 100; }
@@ -272,8 +275,8 @@
   <header class="app-header">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <h1 style="flex:1;">🍼 宝宝成长记</h1>
-      <button id="syncBtn" style="background:rgba(255,255,255,0.2);border:none;color:white;border-radius:12px;padding:6px 10px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px;">
-        <span id="syncIcon">🔄</span><span>同步</span>
+      <button id="syncBtn" aria-label="立即同步云端数据" style="background:rgba(255,255,255,0.2);border:none;color:white;border-radius:12px;padding:6px 10px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px;">
+        <span id="syncIcon" aria-hidden="true">🔄</span><span>同步</span>
       </button>
     </div>
     <div class="baby-info">
@@ -303,7 +306,7 @@
 
     <div class="card" id="sec-record-cats">
       <h2 class="card-title">🏷️ 记录类型</h2>
-      <div class="segmented seg-wrap" id="recordCats">
+      <div class="segmented seg-wrap" id="recordCats" role="group" aria-label="记录类型">
         <button class="active" data-cat="milk">🍼 吃奶</button>
         <button data-cat="food">🥄 辅食</button>
         <button data-cat="water">💧 喝水</button>
@@ -334,7 +337,7 @@
     <div class="card" id="sec-history-filter">
       <h2 class="card-title">📋 查询条件</h2>
       <div class="hist-filter-label">时间范围</div>
-      <div class="segmented" id="histRange">
+      <div class="segmented" id="histRange" role="group" aria-label="历史时间范围">
         <button data-range="3">3天</button>
         <button data-range="7">7天</button>
         <button data-range="30">30天</button>
@@ -369,7 +372,7 @@
     <!-- ② 趋势分析（跟随筛选联动） -->
     <div class="card" id="sec-history-trend">
       <h2 class="card-title">📈 趋势分析</h2>
-      <div class="segmented" id="histStatMode" style="margin-bottom:14px;">
+      <div class="segmented" id="histStatMode" role="group" aria-label="历史统计维度" style="margin-bottom:14px;">
         <button class="active" data-mode="day">按天</button>
         <button data-mode="week">按周（日均）</button>
       </div>
@@ -477,7 +480,7 @@
     <!-- 智能综述（时间×类别打通 + AI 建议） -->
     <div class="card" id="sec-summary">
       <h2 class="card-title">🧠 智能综述</h2>
-      <div class="segmented" id="summaryRange" style="margin-bottom:12px;">
+      <div class="segmented" id="summaryRange" role="group" aria-label="AI 综述时间范围" style="margin-bottom:12px;">
         <button data-days="3">近3天</button>
         <button class="active" data-days="7">近7天</button>
         <button data-days="30">近30天</button>
@@ -506,7 +509,7 @@
       </div>
       <div style="display:flex;gap:8px;margin-top:12px;">
         <button class="btn" id="aiAskBtn" type="button" style="flex:1;padding:11px;font-size:14px;">✨ AI 深度建议</button>
-        <button class="btn" id="aiConfigBtn" type="button" style="padding:11px 14px;font-size:14px;background:#fff;color:var(--primary-dark);box-shadow:none;border:1.5px solid var(--border);">⚙️</button>
+        <button class="btn" id="aiConfigBtn" type="button" aria-label="展开或收起 AI 接口配置" aria-expanded="false" style="padding:11px 14px;font-size:14px;background:#fff;color:var(--primary-dark);box-shadow:none;border:1.5px solid var(--border);">⚙️</button>
       </div>
       <div id="aiResultBox"></div>
     </div>
@@ -547,7 +550,7 @@
         </div>
         <div class="progress-track"><div class="progress-fill" id="cloudSyncFill"></div></div>
       </div>
-      <div class="segmented" id="albumFilter" style="margin-bottom:12px;">
+      <div class="segmented" id="albumFilter" role="group" aria-label="相册媒体类型筛选" style="margin-bottom:12px;">
         <button class="active" data-filter="all">全部</button>
         <button data-filter="image">📷 照片</button>
         <button data-filter="video">🎬 视频</button>
@@ -581,7 +584,7 @@
         <div class="form-row"><label>昵称</label><input type="text" id="settingName" placeholder="宝宝昵称"></div>
         <div class="form-row"><label>出生日期</label><input type="date" id="settingBirth"></div>
         <div class="form-row"><label>性别</label>
-          <div class="segmented" id="genderSeg">
+          <div class="segmented" id="genderSeg" role="group" aria-label="宝宝性别">
             <button data-g="boy" style="min-width:33%;">👦 男宝</button>
             <button data-g="girl" style="min-width:33%;">👧 女宝</button>
             <button data-g="unknown" style="min-width:33%;">🤫 保密</button>
@@ -628,21 +631,21 @@
   </section>
 
   <!-- 图片/视频查看器 -->
-  <div class="lightbox" id="lightbox">
-    <button class="lb-close" id="lbClose">✕</button>
-    <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片和视频查看器" aria-hidden="true">
+    <button class="lb-close" id="lbClose" type="button" aria-label="关闭查看器">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
     <div class="lb-body" id="lbBody"></div>
-    <button class="lb-nav lb-next" id="lbNext">›</button>
-    <div class="lb-info" id="lbInfo"></div>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    <div class="lb-info" id="lbInfo" aria-live="polite"></div>
   </div>
 
-  <nav class="tab-bar">
-    <button class="tab-btn" data-page="page-record"><span class="icon">📝</span><span>记录</span></button>
-    <button class="tab-btn" data-page="page-history"><span class="icon">📜</span><span>历史</span></button>
-    <button class="tab-btn" data-page="page-dashboard"><span class="icon">📊</span><span>成长</span></button>
-    <button class="tab-btn" data-page="page-tips"><span class="icon">💡</span><span>建议</span></button>
-    <button class="tab-btn" data-page="page-album"><span class="icon">📷</span><span>相册</span></button>
-    <button class="tab-btn" data-page="page-settings"><span class="icon">⚙️</span><span>设置</span></button>
+  <nav class="tab-bar" aria-label="主导航">
+    <button class="tab-btn" data-page="page-record" aria-label="记录"><span class="icon" aria-hidden="true">📝</span><span>记录</span></button>
+    <button class="tab-btn" data-page="page-history" aria-label="历史"><span class="icon" aria-hidden="true">📜</span><span>历史</span></button>
+    <button class="tab-btn" data-page="page-dashboard" aria-label="成长"><span class="icon" aria-hidden="true">📊</span><span>成长</span></button>
+    <button class="tab-btn" data-page="page-tips" aria-label="建议"><span class="icon" aria-hidden="true">💡</span><span>建议</span></button>
+    <button class="tab-btn" data-page="page-album" aria-label="相册"><span class="icon" aria-hidden="true">📷</span><span>相册</span></button>
+    <button class="tab-btn" data-page="page-settings" aria-label="设置"><span class="icon" aria-hidden="true">⚙️</span><span>设置</span></button>
   </nav>
 
   <div class="toast" id="toast"></div>
@@ -1740,6 +1743,7 @@
       const box = document.getElementById('aiResultBox');
       if (!cfg.apiKey) {
         document.getElementById('aiConfigRow').classList.add('open');
+        document.getElementById('aiConfigBtn').setAttribute('aria-expanded', 'true');
         showToast('请先配置 API Key');
         return;
       }
@@ -1772,7 +1776,7 @@
         renderSummary();
         document.getElementById('aiResultBox').innerHTML = '';
       });
-      document.getElementById('aiConfigBtn').onclick = () => document.getElementById('aiConfigRow').classList.toggle('open');
+      document.getElementById('aiConfigBtn').onclick = () => { const row = document.getElementById('aiConfigRow'); const open = row.classList.toggle('open'); document.getElementById('aiConfigBtn').setAttribute('aria-expanded', String(open)); };
       document.getElementById('aiAskBtn').onclick = askAI;
       // 回填已存配置
       const savedCfg = getAIConfig();
@@ -1787,6 +1791,7 @@
           model: document.getElementById('aiModel').value.trim() || DEFAULT_AI_CONFIG.model
         }));
         document.getElementById('aiConfigRow').classList.remove('open');
+        document.getElementById('aiConfigBtn').setAttribute('aria-expanded', 'false');
         showToast('AI 配置已保存');
       };
       document.getElementById('aiClearConfig').onclick = () => {
@@ -1881,7 +1886,7 @@
             <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
               <input type="date" id="vaccineDate_${v.id}" value="${v.date || todayStr()}" style="width:118px;padding:7px 6px;font-size:13px;flex-shrink:0;">
               <button class="tag" data-id="${v.id}" data-act="save" style="background:var(--primary-dark);color:#fff;border-color:var(--primary-dark);">保存</button>
-              <button class="tag" data-id="${v.id}" data-act="cancel" style="background:#fff;color:#888;border-color:var(--border);">✕</button>
+              <button class="tag" data-id="${v.id}" data-act="cancel" aria-label="取消修改接种日期" style="background:#fff;color:#888;border-color:var(--border);">✕</button>
             </div>
           </div>`;
         }
@@ -1895,7 +1900,7 @@
             <div style="font-size:12px;color:var(--text-light);margin-top:2px;">${v.dose} · ${statusText}</div>
           </div>
           <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
-            ${v.done ? `<button class="tag" data-id="${v.id}" data-act="editdate" title="修改接种日期" style="background:#fff;color:#4a90d9;border-color:#4a90d9;">✏️ 日期</button><button class="tag" data-id="${v.id}" data-act="undo" style="background:#fff;color:#ff6b6b;border-color:#ff6b6b;">撤销</button>` : `<button class="tag" data-id="${v.id}" data-act="do" style="background:${statusColor};color:#fff;border-color:${statusColor};">登记</button><button class="tag" data-id="${v.id}" data-act="editdate" title="选日期登记（补录）" style="background:#fff;color:#ff9800;border-color:#ff9800;">📅</button>`}
+            ${v.done ? `<button class="tag" data-id="${v.id}" data-act="editdate" title="修改接种日期" aria-label="修改接种日期" style="background:#fff;color:#4a90d9;border-color:#4a90d9;">✏️ 日期</button><button class="tag" data-id="${v.id}" data-act="undo" style="background:#fff;color:#ff6b6b;border-color:#ff6b6b;">撤销</button>` : `<button class="tag" data-id="${v.id}" data-act="do" style="background:${statusColor};color:#fff;border-color:${statusColor};">登记</button><button class="tag" data-id="${v.id}" data-act="editdate" title="选日期登记（补录）" aria-label="选择接种日期（补录）" style="background:#fff;color:#ff9800;border-color:#ff9800;">📅</button>`}
           </div>
         </div>`;
       };
@@ -2348,7 +2353,7 @@
           if (!blob) return `<div class="album-item" data-id="${m.id}" style="display:flex;align-items:center;justify-content:center;color:var(--text-light);font-size:12px;">${m.type === 'video' ? '🎬 本机视频' : '☁️ 同步中…'}</div>`;
           const url = mediaObjectUrl(blob);
           if (m.type === 'video') return `<div class="album-item" data-id="${m.id}"><video src="${url}" preload="metadata" muted></video><span class="badge">🎬</span>${m.localOnly ? '<span class="local-tag">本机</span>' : ''}</div>`;
-          return `<div class="album-item" data-id="${m.id}"><img src="${url}" loading="lazy"></div>`;
+          return `<div class="album-item" data-id="${m.id}"><img src="${url}" loading="lazy" alt="宝宝照片"></div>`;
         }).join('');
         return `<div class="post-card" data-pid="${p.id}">
           <div class="post-head">
@@ -2356,7 +2361,7 @@
               <div class="post-date">${(p.date || '').slice(5).replace('-', '月')}日 ${weekdayCN(p.date)}</div>
               <div class="post-sub">${age ? '👶 ' + age : ''}${who}</div>
             </div>
-            <button class="post-del" data-pid="${p.id}" title="删除" style="background:none;border:none;color:#ccc;font-size:16px;cursor:pointer;padding:4px;flex-shrink:0;">🗑</button>
+            <button class="post-del" data-pid="${p.id}" title="删除" aria-label="删除这条动态" style="background:none;border:none;color:#ccc;font-size:16px;cursor:pointer;padding:4px;flex-shrink:0;">🗑</button>
           </div>
           ${textHtml ? `<div class="post-text">${textHtml}</div>` : ''}
           <div class="post-media count-${Math.min(p.media.length, 9)}">${mediaHtml}</div>
@@ -2387,8 +2392,25 @@
       lbList = items;
       lbIndex = items.findIndex(m => m.id === id);
       if (lbIndex < 0) return;
+      lbReturnFocus = document.activeElement;
       showLbItem();
-      document.getElementById('lightbox').classList.add('active');
+      const lbEl = document.getElementById('lightbox');
+      lbEl.classList.add('active');
+      lbEl.setAttribute('aria-hidden', 'false');
+      const closeBtn = document.getElementById('lbClose');
+      if (closeBtn) closeBtn.focus();
+    }
+    // 关闭查看器：同步 aria-hidden 并把焦点还给打开前的元素
+    let lbReturnFocus = null;
+    function closeLightbox() {
+      const lbEl = document.getElementById('lightbox');
+      if (!lbEl) return;
+      lbEl.classList.remove('active');
+      lbEl.setAttribute('aria-hidden', 'true');
+      if (lbReturnFocus && typeof lbReturnFocus.focus === 'function') {
+        try { lbReturnFocus.focus(); } catch (e) {}
+      }
+      lbReturnFocus = null;
     }
     async function showLbItem() {
       const m = lbList[lbIndex];
@@ -2400,12 +2422,12 @@
       if (!blob) { body.innerHTML = '<div style="color:#fff;">本设备暂无此文件' + (m.type === 'image' ? '，等待云同步' : '（视频仅存于拍摄设备）') + '</div>'; }
       else {
         const url = mediaObjectUrl(blob);
-        body.innerHTML = m.type === 'video' ? `<video src="${url}" controls autoplay playsinline></video>` : `<img src="${url}" alt="">`;
+        body.innerHTML = m.type === 'video' ? `<video src="${url}" controls autoplay playsinline aria-label="宝宝视频"></video>` : `<img src="${url}" alt="宝宝照片">`;
       }
       const post = (store.get().posts || []).find(p => (p.mediaIds || []).includes(m.id));
       const text = post ? post.text : (m.caption || '');
       info.innerHTML = `<div>${text ? '💬 ' + String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '<br>' : ''}<span style="opacity:0.75;font-size:12px;">${m.date} · ${m.recordedBy || ''} · ${lbIndex + 1}/${lbList.length}</span></div>
-        <button class="lb-del" id="lbDelete">🗑 删除</button>`;
+        <button class="lb-del" id="lbDelete" aria-label="删除此照片或视频">🗑 删除</button>`;
       const delBtn = document.getElementById('lbDelete');
       if (delBtn) delBtn.onclick = async () => {
         if (!confirm('删除这张照片/视频？')) return;
@@ -2413,7 +2435,7 @@
         await deleteMediaFully(cur.id);
         lbList = lbList.filter(x => x.id !== cur.id);
         renderAlbum(); renderTimeline();
-        if (!lbList.length) { document.getElementById('lightbox').classList.remove('active'); return; }
+        if (!lbList.length) { closeLightbox(); return; }
         if (lbIndex >= lbList.length) lbIndex = lbList.length - 1;
         showLbItem();
       };
@@ -2439,7 +2461,7 @@
       box.innerHTML = files.map(f => {
         const url = URL.createObjectURL(f);
         const isV = f.type.startsWith('video/');
-        return `<div class="album-item">${isV ? `<video src="${url}" preload="metadata" muted></video><span class="badge">🎬</span>` : `<img src="${url}">`}</div>`;
+        return `<div class="album-item">${isV ? `<video src="${url}" preload="metadata" muted aria-label="待发布视频"></video><span class="badge" aria-hidden="true">🎬</span>` : `<img src="${url}" alt="待发布照片">`}</div>`;
       }).join('');
     }
 
@@ -2577,7 +2599,8 @@
       const pageEl = document.getElementById(pageId);
       if (pageEl) pageEl.classList.add('active');
       const bottomBtn = document.querySelector(`.tab-bar .tab-btn[data-page="${pageId}"]`);
-      if (bottomBtn) bottomBtn.classList.add('active');
+      document.querySelectorAll('.tab-bar .tab-btn').forEach(el => el.removeAttribute('aria-current'));
+      if (bottomBtn) { bottomBtn.classList.add('active'); bottomBtn.setAttribute('aria-current', 'page'); }
       if (pageId === 'page-dashboard') { renderDashboard(); renderGrowthCharts(); renderExtraSections(); }
       if (pageId === 'page-tips') { renderTips(); renderSummary(); }
       if (pageId === 'page-album') renderAlbum();
@@ -2682,10 +2705,18 @@
         renderAlbum();
       });
       document.getElementById('albumSearch').oninput = e => { albumState.kw = e.target.value.trim(); renderAlbum(); };
-      document.getElementById('lbClose').onclick = () => document.getElementById('lightbox').classList.remove('active');
+      document.getElementById('lbClose').onclick = closeLightbox;
       document.getElementById('lbPrev').onclick = () => lbNav(-1);
       document.getElementById('lbNext').onclick = () => lbNav(1);
-      document.getElementById('lightbox').onclick = e => { if (e.target.id === 'lightbox') e.target.classList.remove('active'); };
+      document.getElementById('lightbox').onclick = e => { if (e.target.id === 'lightbox') closeLightbox(); };
+      // 键盘操作：Esc 关闭，←/→ 切换上一张/下一张
+      document.addEventListener('keydown', e => {
+        const lbEl = document.getElementById('lightbox');
+        if (!lbEl || !lbEl.classList.contains('active')) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); lbNav(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); lbNav(1); }
+      });
       hydrateMediaFromCloud();
 
       // Save handlers
