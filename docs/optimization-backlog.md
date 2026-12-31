@@ -5,7 +5,7 @@
 ## 约束（红线）
 - 不改动 Firebase 配置、`babyTrackerSyncCode` 等本地存储键名、云端数据结构（`users/{syncCodeHash}/data`），避免用户已有数据失效。
 - 不删除既有功能；改动保持向后兼容（旧本地数据能正常渲染）。
-- 每次改前端必须同步把 `sw.js` 的 `CACHE_NAME` 从 `baby-v20` 递增（v21、v22…），否则手机端 PWA 不会更新。
+- 每次改前端必须同步把 `sw.js` 的 `CACHE_NAME` 递增（当前 `baby-v21`，下次 v22…），否则手机端 PWA 不会更新。
 - 测试方式：`bash scripts/smoke-test.sh`（静态检查 + JS 语法 + 本地 HTTP 冒烟）。沙箱内 Chromium 会崩溃，不要用 Playwright/截图验证；UI 验证用结构/选择器一致性检查。
 - 失败即回滚：测试不过时 `git checkout -- .` 回滚本次改动，不要推送坏代码。
 - 严禁提交 `.git/baby-credentials` 或任何令牌。
@@ -14,8 +14,6 @@
 ## 待办清单
 
 ### P0（优先）
-1. [ ] **无障碍补齐**：70 个 button 中 0 个 aria-label、0 个 role；为纯图标按钮补 `aria-label`，图片补 `alt`，弹层（lightbox）补 `role="dialog"` + 关闭按钮可访问名。
-2. [ ] **manifest 健壮性**：`start_url` 为绝对路径 `/baby-growth-tracker/index.html`，本地预览与非 GitHub Pages 部署会失效；改为相对 `./index.html`（或 `./`），并补 `scope`。
 3. [ ] **SEO/分享元信息**：补 `<meta name="description">`、`og:title/og:description/og:type`、`apple-mobile-web-app-title`、favicon 引用。
 
 ### P1
@@ -31,4 +29,6 @@
 11. [ ] **暗色/大字号适配**：系统字体放大时的布局检查（可能溢出）。
 
 ## 已完成
-（暂无，首轮任务从这里开始积累）
+
+- [x] **无障碍补齐（核心项）** — `fa1e7a9`（2026-12-31）：图标按钮补 `aria-label`（同步/关闭/上一张/下一张/删除动态/删除媒体/取消接种日期/补录日期/AI 配置），图片全部补 `alt`、相册视频补可访问名，lightbox 改为 `role="dialog" aria-modal="true"` + `aria-hidden` 随开关同步 + Esc 关闭 / ←→ 翻页 + 关闭后焦点回归，底部导航补 `aria-label`/`aria-current`，5 处分段控件补 `role="group"`+`aria-label`，AI 配置按钮补 `aria-expanded`，并新增 `:focus-visible` 焦点样式；sw `baby-v20` → `baby-v21`。
+- [x] **manifest 健壮性** — `e61f047`（2026-12-31）：`start_url` 由绝对路径改为 `./index.html`，新增 `scope: "./"`、`id: "./"`、`lang: "zh-CN"`，本地预览与任意子路径部署均可正常安装。
