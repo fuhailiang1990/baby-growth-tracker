@@ -1,8 +1,11 @@
 {
+  "id": "./",
   "name": "宝宝成长记",
   "short_name": "宝宝成长",
   "description": "记录宝宝每日喂养、排泄、补剂、运动、技能和情绪，并可视化成长过程。",
-  "start_url": "/baby-growth-tracker/index.html",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FFF5F7",
   "theme_color": "#FFB6C1",
