@@ -1,0 +1,34 @@
+# 优化迭代计划与日志（宝宝成长记）
+
+本文件由每日自动迭代任务维护：每次运行先挑一个待办项（或补充新发现），完成实现 + 冒烟测试 + 提交推送后，把该项移到「已完成」并在 `docs/iteration-log.md` 追加一条记录。
+
+## 约束（红线）
+- 不改动 Firebase 配置、`babyTrackerSyncCode` 等本地存储键名、云端数据结构（`users/{syncCodeHash}/data`），避免用户已有数据失效。
+- 不删除既有功能；改动保持向后兼容（旧本地数据能正常渲染）。
+- 每次改前端必须同步把 `sw.js` 的 `CACHE_NAME` 从 `baby-v20` 递增（v21、v22…），否则手机端 PWA 不会更新。
+- 测试方式：`bash scripts/smoke-test.sh`（静态检查 + JS 语法 + 本地 HTTP 冒烟）。沙箱内 Chromium 会崩溃，不要用 Playwright/截图验证；UI 验证用结构/选择器一致性检查。
+- 失败即回滚：测试不过时 `git checkout -- .` 回滚本次改动，不要推送坏代码。
+- 严禁提交 `.git/baby-credentials` 或任何令牌。
+- 每次只做 1~2 个聚焦改动，小步提交。
+
+## 待办清单
+
+### P0（优先）
+1. [ ] **无障碍补齐**：70 个 button 中 0 个 aria-label、0 个 role；为纯图标按钮补 `aria-label`，图片补 `alt`，弹层（lightbox）补 `role="dialog"` + 关闭按钮可访问名。
+2. [ ] **manifest 健壮性**：`start_url` 为绝对路径 `/baby-growth-tracker/index.html`，本地预览与非 GitHub Pages 部署会失效；改为相对 `./index.html`（或 `./`），并补 `scope`。
+3. [ ] **SEO/分享元信息**：补 `<meta name="description">`、`og:title/og:description/og:type`、`apple-mobile-web-app-title`、favicon 引用。
+
+### P1
+4. [ ] **输入表单可访问性**：检查 `<input>`/`<select>` 与 label 的关联（for/id 或 aria-label），优先修设置页与记录页高频字段。
+5. [ ] **触控目标尺寸**：排查小图标按钮（< 40px）增大点击热区，适配手机单手操作。
+6. [ ] **sw.js 离线健壮性**：`cache.addAll(ASSETS)` 任一资源失败会导致安装失败，改为逐个 `add` 容错；导航离线兜底确认可用。
+7. [ ] **动效/交互细节**：页面切换、弹窗、保存 toast 的过渡与反馈一致性检查。
+8. [ ] **长时间使用性能**：记录条目多时（数百条）的渲染耗时排查，避免全量重绘。
+
+### P2
+9. [ ] **README 与页面功能同步**：README 是否覆盖历史页、相册、疫苗、AI 综述等新功能。
+10. [ ] **数据导出完整性**：确认相册媒体、生长数据、疫苗记录都包含在导出 JSON 中，并在 README 说明。
+11. [ ] **暗色/大字号适配**：系统字体放大时的布局检查（可能溢出）。
+
+## 已完成
+（暂无，首轮任务从这里开始积累）
