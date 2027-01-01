@@ -36,3 +36,16 @@
   - 定向统计（python，仅 `<head>` 段）：`description`/`apple-mobile-web-app-title`/`og:type`/`og:title`/`og:description`/`og:url`/`og:image`/`twitter:card`/`rel="icon"` 各命中 1 处；`grep` 确认 sw.js 已无 `addAll`，`install` 内为 `cache.add(asset).catch`。
 - **提交**：`c6ea622`（前端，含 sw v22）；文档提交见本次 `docs:` commit。已推送 `origin main`。
 
+
+## 2027-01-01 18:00 第 3 轮（自动化）
+
+- **时间**：2027-01-01 18:00 (GMT+8)
+- **改动**：
+  1. **修复宝宝资料卡片 HTML 结构错误**（`ee50ab2`）：设置页 `<div class="baby-form"` 缺少闭合 `>`，浏览器会把紧随其后的 `<div class="form-row">` 吞成外层 div 的属性，「记录人昵称」行失去 `.form-row` 包裹，且其 `</div>` 提前关闭 `.baby-form`，导致昵称 / 出生日期 / 性别 / 保存按钮全部脱离 `.baby-form` 容器。补上 `>` 后结构恢复正常。
+  2. **输入表单可访问性**（P1-4，`ee50ab2`）：静态控件全部补齐可访问名——16 处 `<label for>` 显式关联（recordDate、skillText、emotionText、exerciseText、aiEndpoint、aiApiKey、aiModel、mediaCaption、reminderMilk/Water/Sleep、settingRecorder、settingName、settingBirth、syncCodeInput），7 个无独立可见 label 的控件补 `aria-label`（histStart/histEnd、histKw、heightInput、weightInput、albumSearch）；动态渲染的记录字段由 `<label>` 改为 `<label for="field_${f.name}">`；疫苗补录日期输入补 `aria-label="选择${v.name}的接种日期"`；三个分组型 label（自定义时间段 / 记录身高体重 / 性别）保留分组语义（控件侧已有 aria-label 或 role="group"）。
+  - sw.js `CACHE_NAME`：`baby-v22` → `baby-v23`（同 `ee50ab2` 提交）。
+- **原因**：结构错误是通读代码时发现的真实缺陷，会影响「宝宝资料」卡片的排版与后续样式；P1-4 是上一轮无障碍补齐后的延续——上一轮解决按钮/图片，本轮解决读屏用户无法知道输入框用途的问题。
+- **验证**：
+  - `bash scripts/smoke-test.sh` 全绿：8 个关键文件 PASS、manifest 解析 PASS、sw.js 与 2 段内联脚本 `node --check` PASS、`CACHE_NAME = 'baby-v23'`、本地 HTTP 6 个资源 200、标题正确、同步码键与 firebaseConfig 红线检查 PASS。
+  - 定向校验（python 正则）：`<div class="baby-form"\n` 不存在且 `<div class="baby-form">` 存在；静态 label 19 个、其中 16 个带 `for`，`for` 目标 id 全部存在；全部 25 个控件中「既无关联 label 又无 aria-label」的数量为 0（改前为 15+）；模板 `for="field_${f.name}"` 与疫苗日期 `aria-label` 均命中。
+- **提交**：`ee50ab2`（前端，含 sw v23）；文档提交见本次 `docs:` commit。已推送 `origin main`。
