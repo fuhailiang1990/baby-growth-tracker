@@ -24,3 +24,15 @@
   - 定向统计（python）：`aria-label` 0→24、`role=` 0→7、`aria-hidden` 0→12、`aria-current` 0→2、`aria-live` 0→1；`<img>` 3 个全部带 `alt`（3/3）；`getElementById` 引用的 id 无一缺失；遗留的纯图标按钮扫描仅剩 `⚙️`（已补）。无数据键名/云端结构改动。
 - **提交**：`fa1e7a9`（a11y，含 sw v21）、`e61f047`（manifest）；文档提交见本次 `docs:` commit。已推送 `origin main`。
 
+## 2027-01-01 10:00 第 2 轮（自动化）
+
+- **时间**：2027-01-01 10:00 (GMT+8)
+- **改动**：
+  1. **SEO/分享元信息**（P0-3，`c6ea622`）：`index.html` 头部（第 6~20 行）新增 `<meta name="description">`、`apple-mobile-web-app-title`、`og:type/og:title/og:description/og:url/og:image`、`twitter:card`，以及 `<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">`；复用已有本地图标，未引入任何外链资源。
+  2. **sw.js 离线健壮性**（P1-6，`c6ea622`）：`install` 事件由 `cache.addAll(ASSETS)` 改为 `Promise.all(ASSETS.map(a => cache.add(a).catch(...)))` 逐项容错，单个资源失败只告警不阻断 SW 安装；`CACHE_NAME` 由 `baby-v21` → `baby-v22`。
+- **原因**：页面此前无 `description`/OG 标签，分享到聊天或搜索引擎收录时没有摘要；首页也无 favicon 显式声明。SW 用 `addAll` 时任一资源 404/超时会整体安装失败，用户拿不到离线能力。
+- **验证**：
+  - `bash scripts/smoke-test.sh` 全绿：8 个关键文件 PASS、manifest 解析 PASS、sw.js 与 2 段内联脚本 `node --check` PASS、`CACHE_NAME = 'baby-v22'`、本地 HTTP 6 个资源 200、标题正确、同步码键与 firebaseConfig 红线检查 PASS。
+  - 定向统计（python，仅 `<head>` 段）：`description`/`apple-mobile-web-app-title`/`og:type`/`og:title`/`og:description`/`og:url`/`og:image`/`twitter:card`/`rel="icon"` 各命中 1 处；`grep` 确认 sw.js 已无 `addAll`，`install` 内为 `cache.add(asset).catch`。
+- **提交**：`c6ea622`（前端，含 sw v22）；文档提交见本次 `docs:` commit。已推送 `origin main`。
+

@@ -14,12 +14,12 @@
 ## 待办清单
 
 ### P0（优先）
-3. [ ] **SEO/分享元信息**：补 `<meta name="description">`、`og:title/og:description/og:type`、`apple-mobile-web-app-title`、favicon 引用。
+
+（暂无，下轮可从 P1 中挑选，或自行通读代码补充新项）
 
 ### P1
 4. [ ] **输入表单可访问性**：检查 `<input>`/`<select>` 与 label 的关联（for/id 或 aria-label），优先修设置页与记录页高频字段。
 5. [ ] **触控目标尺寸**：排查小图标按钮（< 40px）增大点击热区，适配手机单手操作。
-6. [ ] **sw.js 离线健壮性**：`cache.addAll(ASSETS)` 任一资源失败会导致安装失败，改为逐个 `add` 容错；导航离线兜底确认可用。
 7. [ ] **动效/交互细节**：页面切换、弹窗、保存 toast 的过渡与反馈一致性检查。
 8. [ ] **长时间使用性能**：记录条目多时（数百条）的渲染耗时排查，避免全量重绘。
 
@@ -31,4 +31,6 @@
 ## 已完成
 
 - [x] **无障碍补齐（核心项）** — `fa1e7a9`（2026-12-31）：图标按钮补 `aria-label`（同步/关闭/上一张/下一张/删除动态/删除媒体/取消接种日期/补录日期/AI 配置），图片全部补 `alt`、相册视频补可访问名，lightbox 改为 `role="dialog" aria-modal="true"` + `aria-hidden` 随开关同步 + Esc 关闭 / ←→ 翻页 + 关闭后焦点回归，底部导航补 `aria-label`/`aria-current`，5 处分段控件补 `role="group"`+`aria-label`，AI 配置按钮补 `aria-expanded`，并新增 `:focus-visible` 焦点样式；sw `baby-v20` → `baby-v21`。
+- [x] **SEO/分享元信息** — `c6ea622`（2027-01-01）：index.html 头部新增 `<meta name="description">`、`apple-mobile-web-app-title`、`og:type/og:title/og:description/og:url/og:image`、`twitter:card` 与 `<link rel="icon">`（复用本地 icon-192.png，无新增资源）。
+- [x] **sw.js 离线健壮性** — `c6ea622`（2027-01-01）：安装阶段由 `cache.addAll(ASSETS)` 改为逐个 `cache.add(asset).catch()` 容错，单个资源弱网失败不再导致整个 SW 安装失败；导航离线兜底（networkFirst/cacheFirst 回退 `./index.html`）经代码复核可用；sw `baby-v21` → `baby-v22`。
 - [x] **manifest 健壮性** — `e61f047`（2026-12-31）：`start_url` 由绝对路径改为 `./index.html`，新增 `scope: "./"`、`id: "./"`、`lang: "zh-CN"`，本地预览与任意子路径部署均可正常安装。
