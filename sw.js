@@ -1,4 +1,4 @@
-const CACHE_NAME = 'baby-v21';
+const CACHE_NAME = 'baby-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,12 @@ const ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
+      .then(cache => Promise.all(ASSETS.map(asset =>
+        // 逐个缓存并容错：单个资源失败（如弱网）不再让整个 SW 安装失败
+        cache.add(asset).catch(err => {
+          console.warn('[SW] 预缓存失败，跳过:', asset, err);
+        })
+      )))
       .then(() => self.skipWaiting())
   );
 });
