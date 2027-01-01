@@ -308,7 +308,7 @@
     <div class="card">
       <h2 class="card-title">📅 记录日期</h2>
       <div class="form-row" style="margin-bottom:0;">
-        <label>日期</label>
+        <label for="recordDate">日期</label>
         <input type="date" id="recordDate">
       </div>
     </div>
@@ -355,9 +355,9 @@
       <div class="form-row" style="margin:10px 0 0;">
         <label>自定义时间段</label>
         <div style="display:flex;gap:8px;align-items:center;">
-          <input type="date" id="histStart" style="flex:1;min-width:0;">
+          <input type="date" id="histStart" aria-label="自定义时间段开始日期" style="flex:1;min-width:0;">
           <span style="color:var(--text-light);font-size:13px;">至</span>
-          <input type="date" id="histEnd" style="flex:1;min-width:0;">
+          <input type="date" id="histEnd" aria-label="自定义时间段结束日期" style="flex:1;min-width:0;">
         </div>
       </div>
       <div class="hist-filter-label">记录类型</div>
@@ -374,7 +374,7 @@
         <span class="tag" data-cat="foodtry">🥣 新食物</span>
       </div>
       <div class="hist-filter-label">关键词搜索</div>
-      <input type="text" id="histKw" placeholder="搜索食物 / 药品 / 备注内容…" style="margin-bottom:0;">
+      <input type="text" id="histKw" aria-label="按关键词搜索历史记录" placeholder="搜索食物 / 药品 / 备注内容…" style="margin-bottom:0;">
       <div class="hist-filter-summary" id="histSummary"></div>
     </div>
 
@@ -427,8 +427,8 @@
       <div class="form-row">
         <label>记录身高 / 体重</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <input type="number" step="0.1" id="heightInput" placeholder="身高 cm">
-          <input type="number" step="0.01" id="weightInput" placeholder="体重 kg">
+          <input type="number" step="0.1" id="heightInput" aria-label="身高（厘米）" placeholder="身高 cm">
+          <input type="number" step="0.01" id="weightInput" aria-label="体重（千克）" placeholder="体重 kg">
         </div>
         <button class="btn btn-secondary" style="margin-top:10px;" id="saveGrowth">记录生长数据</button>
         <button class="btn btn-secondary" style="margin-top:10px;display:none;" id="cancelGrowthEdit">✕ 取消编辑</button>
@@ -447,7 +447,7 @@
     <div class="card" id="sec-skills">
       <h2 class="card-title">🌟 新技能 / 里程碑</h2>
       <div class="form-row">
-        <label>记录新技能</label>
+        <label for="skillText">记录新技能</label>
         <input type="text" id="skillText" placeholder="例如：第一次翻身、笑出声、抓握摇铃">
         <div class="quick-tags" id="skillTags"></div>
       </div>
@@ -458,7 +458,7 @@
     <div class="card" id="sec-emotions">
       <h2 class="card-title">😊 情绪记录</h2>
       <div class="form-row">
-        <label>宝宝今天的情绪</label>
+        <label for="emotionText">宝宝今天的情绪</label>
         <input type="text" id="emotionText" placeholder="例如：开心、认生、烦躁">
         <div class="quick-tags" id="emotionTags"></div>
       </div>
@@ -469,7 +469,7 @@
     <div class="card" id="sec-exercise">
       <h2 class="card-title">🏃 运动 / 户外</h2>
       <div class="form-row">
-        <label>运动内容</label>
+        <label for="exerciseText">运动内容</label>
         <input type="text" id="exerciseText" placeholder="例如：Tummy Time 10分钟、户外散步">
         <div class="quick-tags" id="exerciseTags"></div>
       </div>
@@ -497,15 +497,15 @@
       <div id="summaryBody"></div>
       <div class="ai-config-row" id="aiConfigRow">
         <div class="form-row" style="margin-bottom:8px;">
-          <label>接口地址（OpenAI 兼容，留空默认智谱 GLM）</label>
+          <label for="aiEndpoint">接口地址（OpenAI 兼容，留空默认智谱 GLM）</label>
           <input type="text" id="aiEndpoint" placeholder="https://open.bigmodel.cn/api/paas/v4">
         </div>
         <div class="form-row" style="margin-bottom:8px;">
-          <label>API Key（只存本机，不会上传）</label>
+          <label for="aiApiKey">API Key（只存本机，不会上传）</label>
           <input type="password" id="aiApiKey" placeholder="sk-...">
         </div>
         <div class="form-row" style="margin-bottom:8px;">
-          <label>模型</label>
+          <label for="aiModel">模型</label>
           <input type="text" id="aiModel" placeholder="glm-4-flash">
         </div>
         <p style="font-size:12px;color:var(--text-light);margin:0 0 8px;line-height:1.5;">默认已接入智谱 GLM（glm-4-flash，免费），保存过其他配置会覆盖默认值。智谱 Key 获取：open.bigmodel.cn → 控制台 → API keys。想换 glm-4-plus 等模型直接改「模型」栏；用 Kimi / DeepSeek 等其他平台则改接口地址。</p>
@@ -536,7 +536,7 @@
       <p style="font-size:13px;color:var(--text-light);margin:0 0 12px;line-height:1.5;">像朋友圈一样：选 1-9 张照片/视频，配一段文字，发布成一条宝宝动态。照片压缩后同步云端多设备可见；视频较大先存本机。</p>
       <input type="file" id="mediaFileInput" accept="image/*,video/*" multiple class="hidden">
       <div class="form-row">
-        <label>文字记录（支持 #话题# 自动归档）</label>
+        <label for="mediaCaption">文字记录（支持 #话题# 自动归档）</label>
         <textarea id="mediaCaption" rows="3" placeholder="例如：今天第一次自己坐起来啦！#大运动# #6月龄#" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical;"></textarea>
       </div>
       <div id="pickedPreview" class="picked-preview" style="display:none;"></div>
@@ -564,7 +564,7 @@
         <button data-filter="image">📷 照片</button>
         <button data-filter="video">🎬 视频</button>
       </div>
-      <input type="text" id="albumSearch" class="album-search" placeholder="🔍 搜索文字 / 话题 / 备注…" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px;">
+      <input type="text" id="albumSearch" class="album-search" aria-label="搜索动态文字或话题" placeholder="🔍 搜索文字 / 话题 / 备注…" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px;">
       <div class="album-tags" id="albumTags"></div>
       <div id="albumStats" style="font-size:13px;color:var(--text-light);margin:10px 0;"></div>
       <div id="albumFeed"></div>
@@ -576,22 +576,22 @@
     <div class="card" id="sec-remind-set">
       <h2 class="card-title">⏰ 提醒设置</h2>
       <p style="font-size:13px;color:var(--text-light);margin:0 0 12px;line-height:1.5;">设置后首页会显示下次建议时间。浏览器通知需授权才能弹窗提醒。</p>
-      <div class="form-row"><label>喂奶间隔（分钟）</label><input type="number" id="reminderMilk" value="180" placeholder="例如：180"></div>
-      <div class="form-row"><label>喝水间隔（分钟）</label><input type="number" id="reminderWater" value="120" placeholder="例如：120"></div>
-      <div class="form-row"><label>睡眠间隔（分钟）</label><input type="number" id="reminderSleep" value="240" placeholder="例如：240"></div>
+      <div class="form-row"><label for="reminderMilk">喂奶间隔（分钟）</label><input type="number" id="reminderMilk" value="180" placeholder="例如：180"></div>
+      <div class="form-row"><label for="reminderWater">喝水间隔（分钟）</label><input type="number" id="reminderWater" value="120" placeholder="例如：120"></div>
+      <div class="form-row"><label for="reminderSleep">睡眠间隔（分钟）</label><input type="number" id="reminderSleep" value="240" placeholder="例如：240"></div>
       <button class="btn btn-secondary" id="saveReminders">保存提醒设置</button>
       <button class="btn btn-secondary" style="margin-top:10px;" id="requestNotify">开启浏览器通知</button>
     </div>
 
     <div class="card" id="sec-baby">
       <h2 class="card-title">👶 宝宝资料</h2>
-      <div class="baby-form"
-      <div class="form-row"><label>记录人昵称</label>
+      <div class="baby-form">
+      <div class="form-row"><label for="settingRecorder">记录人昵称</label>
         <input type="text" id="settingRecorder" placeholder="点选下方常用称呼，或自定义输入">
         <div class="quick-tags" id="recorderChips"></div>
       </div>
-        <div class="form-row"><label>昵称</label><input type="text" id="settingName" placeholder="宝宝昵称"></div>
-        <div class="form-row"><label>出生日期</label><input type="date" id="settingBirth"></div>
+        <div class="form-row"><label for="settingName">昵称</label><input type="text" id="settingName" placeholder="宝宝昵称"></div>
+        <div class="form-row"><label for="settingBirth">出生日期</label><input type="date" id="settingBirth"></div>
         <div class="form-row"><label>性别</label>
           <div class="segmented" id="genderSeg" role="group" aria-label="宝宝性别">
             <button data-g="boy" style="min-width:33%;">👦 男宝</button>
@@ -608,7 +608,7 @@
         状态：<strong id="syncStatus">--</strong>
       </p>
       <div class="form-row">
-        <label>同步码（多设备输入同一串字符即可共享）</label>
+        <label for="syncCodeInput">同步码（多设备输入同一串字符即可共享）</label>
         <input type="text" id="syncCodeInput" placeholder="例如：mamababa2026" style="margin-bottom:8px;">
         <button class="btn btn-secondary" id="saveSyncCode">保存同步码</button>
       </div>
@@ -1386,7 +1386,7 @@
       const container = document.getElementById('dynamicForm');
       container.innerHTML = cfg.fields.map(f => `
         <div class="form-row">
-          <label>${f.label}</label>
+          <label for="field_${f.name}">${f.label}</label>
           <input type="${f.type}" id="field_${f.name}" placeholder="${f.placeholder || ''}" ${f.type === 'time' ? 'value="' + new Date().toTimeString().slice(0,5) + '"' : ''}>
           ${f.tags ? `<div class="quick-tags" data-field="${f.name}">${f.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
         </div>
@@ -1893,7 +1893,7 @@
               <div style="font-size:12px;color:var(--text-light);margin-top:2px;">${v.dose} · 选择接种日期</div>
             </div>
             <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
-              <input type="date" id="vaccineDate_${v.id}" value="${v.date || todayStr()}" style="width:118px;padding:7px 6px;font-size:13px;flex-shrink:0;">
+              <input type="date" id="vaccineDate_${v.id}" aria-label="选择${v.name}的接种日期" value="${v.date || todayStr()}" style="width:118px;padding:7px 6px;font-size:13px;flex-shrink:0;">
               <button class="tag" data-id="${v.id}" data-act="save" style="background:var(--primary-dark);color:#fff;border-color:var(--primary-dark);">保存</button>
               <button class="tag" data-id="${v.id}" data-act="cancel" aria-label="取消修改接种日期" style="background:#fff;color:#888;border-color:var(--border);">✕</button>
             </div>
